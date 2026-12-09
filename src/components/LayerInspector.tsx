@@ -6,7 +6,9 @@ import type {
   OutAnimationType,
   EffectType,
   LayerEffectConfig,
+  TextLayerConfig,
 } from '../types/scene';
+import { renderTextLayerCanvas } from '../engine/motionEngine';
 import {
   Sparkles,
   Film,
@@ -118,6 +120,111 @@ export const LayerInspector: React.FC<LayerInspectorProps> = ({
               onChange={(e) => onUpdateLayer({ ...layer, name: e.target.value })}
             />
           </div>
+
+          <div className="am-field-group">
+            <div className="am-field-label-row">
+              <span>Rotación</span>
+              <span className="am-field-value-badge">{Math.round(layer.rotation ?? 0)}°</span>
+            </div>
+            <input
+              type="range"
+              min="-180"
+              max="180"
+              step="1"
+              className="am-slider"
+              value={layer.rotation ?? 0}
+              onChange={(e) => onUpdateLayer({ ...layer, rotation: parseFloat(e.target.value) })}
+            />
+          </div>
+
+          {layer.textConfig && (
+            <div className="am-section-card" style={{ marginTop: 10 }}>
+              <div className="am-section-title">
+                <span>TEXTO EDITABLE</span>
+              </div>
+              <div className="am-field-group">
+                <textarea
+                  className="am-select"
+                  rows={2}
+                  style={{ resize: 'vertical', fontFamily: 'inherit' }}
+                  value={layer.textConfig.text}
+                  onChange={(e) => {
+                    const nextCfg: TextLayerConfig = { ...layer.textConfig!, text: e.target.value };
+                    const nextCanvas = renderTextLayerCanvas(nextCfg);
+                    onUpdateLayer({
+                      ...layer,
+                      textConfig: nextCfg,
+                      canvas: nextCanvas,
+                      width: nextCanvas.width,
+                      height: nextCanvas.height,
+                    });
+                  }}
+                />
+              </div>
+              <div className="am-field-group">
+                <div className="am-field-label-row">
+                  <span>Tamaño</span>
+                  <span className="am-field-value-badge">{layer.textConfig.fontSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min="24"
+                  max="220"
+                  step="2"
+                  className="am-slider"
+                  value={layer.textConfig.fontSize}
+                  onChange={(e) => {
+                    const nextCfg: TextLayerConfig = { ...layer.textConfig!, fontSize: parseInt(e.target.value, 10) };
+                    const nextCanvas = renderTextLayerCanvas(nextCfg);
+                    onUpdateLayer({
+                      ...layer,
+                      textConfig: nextCfg,
+                      canvas: nextCanvas,
+                      width: nextCanvas.width,
+                      height: nextCanvas.height,
+                    });
+                  }}
+                />
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <input
+                  type="color"
+                  value={layer.textConfig.color}
+                  onChange={(e) => {
+                    const nextCfg: TextLayerConfig = { ...layer.textConfig!, color: e.target.value };
+                    const nextCanvas = renderTextLayerCanvas(nextCfg);
+                    onUpdateLayer({
+                      ...layer,
+                      textConfig: nextCfg,
+                      canvas: nextCanvas,
+                      width: nextCanvas.width,
+                      height: nextCanvas.height,
+                    });
+                  }}
+                  style={{ width: 32, height: 28, border: 'none', background: 'transparent', cursor: 'pointer' }}
+                />
+                <select
+                  className="am-select"
+                  value={layer.textConfig.align}
+                  onChange={(e) => {
+                    const nextCfg: TextLayerConfig = { ...layer.textConfig!, align: e.target.value as CanvasTextAlign };
+                    const nextCanvas = renderTextLayerCanvas(nextCfg);
+                    onUpdateLayer({
+                      ...layer,
+                      textConfig: nextCfg,
+                      canvas: nextCanvas,
+                      width: nextCanvas.width,
+                      height: nextCanvas.height,
+                    });
+                  }}
+                >
+                  <option value="left">Izquierda</option>
+                  <option value="center">Centro</option>
+                  <option value="right">Derecha</option>
+                </select>
+              </div>
+            </div>
+          )}
 
           <div className="am-field-group">
             <div className="am-field-label-row">

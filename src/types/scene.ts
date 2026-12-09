@@ -101,6 +101,35 @@ export interface LayerEffectConfig {
   color?: string; // for neon/glow
 }
 
+export interface TextLayerConfig {
+  text: string;
+  fontFamily: string;
+  fontSize: number;
+  fontWeight: string;
+  color: string;
+  align: CanvasTextAlign;
+  lineHeight?: number;
+}
+
+export interface CameraConfig {
+  enabled: boolean;
+  zoomStart: number; // e.g. 1.0
+  zoomEnd: number; // e.g. 1.08
+  panX: number; // pixels across duration
+  panY: number; // pixels across duration
+  shakeIntensity: number; // 0 to 1
+}
+
+export interface AudioTrackConfig {
+  id: string;
+  name: string;
+  dataUrl: string;
+  duration: number;
+  volume: number; // 0 to 1
+  startOffset: number; // seconds
+  peaks?: number[]; // normalized 0..1 waveform samples
+}
+
 export interface SceneLayer {
   id: string;
   name: string;
@@ -109,10 +138,13 @@ export interface SceneLayer {
   y: number;
   width: number;
   height: number;
+  rotation?: number; // base rotation in degrees
   opacity: number; // 0 to 1
   blendMode: GlobalCompositeOperation;
   visible: boolean;
   locked: boolean;
+  groupName?: string;
+  textConfig?: TextLayerConfig;
   canvas?: HTMLCanvasElement;
   dataUrl?: string; // for serialization
   inAnimation: InAnimationConfig;
@@ -143,6 +175,8 @@ export interface SceneProject {
   settings: MasterSceneSettings;
   layers: SceneLayer[];
   slides?: StorySlide[];
+  camera?: CameraConfig;
+  audio?: AudioTrackConfig | null;
 }
 
 export interface AIProposalLayerConfig {

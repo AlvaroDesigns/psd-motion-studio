@@ -1,4 +1,88 @@
-import type { SceneLayer } from "../types/scene";
+import type { CameraConfig, SceneLayer, TextLayerConfig } from "../types/scene";
+
+export interface CameraTransform {
+  scale: number;
+  translateX: number;
+  translateY: number;
+  rotation: number;
+}
+
+/**
+ * Computes global 2D camera transform for the scene at a given timestamp.
+ */
+export function computeCameraTransform(
+  camera: CameraConfig | undefined,
+  time: number,
+  duration: number
+): CameraTransform {
+  if (!camera || !camera.enabled) {
+    return { scale: 1, translateX: 0, translateY: 0, rotation: 0 };
+  }
+  const progress = duration > 0 ? Math.min(1, Math.max(0, time / duration)) : 0;
+  const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
+  const scale = camera.zoomStart + (camera.zoomEnd - camera.zoomStart) * eased;
+  let translateX = camera.panX * eased;
+  let translateY = camera.panY * eased;
+  let rotation = 0;
+
+  if (camera.shakeIntensity > 0) {
+    const freq = 14;
+    translateX += Math.sin(time * freq) * 6 * camera.shakeIntensity;
+    translateY += Math.cos(time * (freq * 1.17)) * 6 * camera.shakeIntensity;
+    rotation += Math.sin(time * (freq * 0.7)) * 0.6 * camera.shakeIntensity;
+  }
+
+  return { scale, translateX, translateY, rotation };
+}
+
+/**
+ * Renders a TextLayerConfig into an offscreen HTMLCanvasElement so it can use
+ * all motion engine effects and transforms identically to PSD image layers.
+ */
+export function renderTextLayerCanvas(config: TextLayerConfig): HTMLCanvasElement {
+  const lines = (config.text || "Texto").split("\n");
+  const fontSize = Math.max(12, config.fontSize || 72);
+  const lineHeight = fontSize * (config.lineHeight || 1.18);
+  const fontSpec = `${config.fontWeight || "800"} ${fontSize}px ${config.fontFamily || '"Outfit", sans-serif'}`;
+
+  const measureCanvas = document.createElement("canvas");
+  const mCtx = measureCanvas.getContext("2d");
+  let maxLineWidth = 100;
+  if (mCtx) {
+    mCtx.font = fontSpec;
+    for (const line of lines) {
+      maxLineWidth = Math.max(maxLineWidth, mCtx.measureText(line || " ").width);
+    }
+  }
+
+  const paddingX = Math.ceil(fontSize * 0.6);
+  const paddingY = Math.ceil(fontSize * 0.45);
+  const width = Math.max(64, Math.ceil(maxLineWidth + paddingX * 2));
+  const height = Math.max(64, Math.ceil(lines.length * lineHeight + paddingY * 2));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.font = fontSpec;
+    ctx.fillStyle = config.color || "#ffffff";
+    ctx.textBaseline = "top";
+    ctx.textAlign = config.align || "center";
+
+    const drawX =
+      ctx.textAlign === "left"
+        ? paddingX
+        : ctx.textAlign === "right"
+          ? width - paddingX
+          : width / 2;
+
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, drawX, paddingY + idx * lineHeight);
+    });
+  }
+  return canvas;
+}
 
 // Easing functions
 export function easeLinear(t: number): number {
@@ -191,7 +275,7 @@ export function computeLayerState(
   let translateY = 0;
   let scaleX = 1;
   let scaleY = 1;
-  let rotation = 0;
+  let rotation = layer.rotation ?? 0;
   let inProgress = 1;
 
   // Compute IN ANIMATION

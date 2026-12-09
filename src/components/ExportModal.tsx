@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { SceneProject } from '../types/scene';
-import { computeLayerState, renderLayerToCanvas } from '../engine/motionEngine';
+import { computeCameraTransform, computeLayerState, renderLayerToCanvas } from '../engine/motionEngine';
 import { Download, Film, Code, Check, Loader2, X, Play } from 'lucide-react';
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 
@@ -16,6 +16,8 @@ const getFileName = (name: string) => `${name.toLowerCase().trim().replace(/[^a-
 
 export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, project, renderRequestId = 0 }) => {
   const [activeTab, setActiveTab] = useState<'video' | 'json'>('video');
+  const [bitrateMbps, setBitrateMbps] = useState<number>(14);
+  const [transparentWebm, setTransparentWebm] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
@@ -115,14 +117,28 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, proje
 
     const renderFrame = (frame: number) => {
       const t = frame / fps;
-      ctx.fillStyle = project.settings.backgroundColor;
-      ctx.fillRect(0, 0, width, height);
+      if (transparentWebm) {
+        ctx.clearRect(0, 0, width, height);
+      } else {
+        ctx.fillStyle = project.settings.backgroundColor;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      const cam = computeCameraTransform(project.camera, t, project.settings.duration);
+      ctx.save();
+      if (cam.scale !== 1 || cam.translateX !== 0 || cam.translateY !== 0 || cam.rotation !== 0) {
+        ctx.translate(width / 2 + cam.translateX, height / 2 + cam.translateY);
+        if (cam.rotation !== 0) ctx.rotate((cam.rotation * Math.PI) / 180);
+        ctx.scale(cam.scale, cam.scale);
+        ctx.translate(-width / 2, -height / 2);
+      }
 
       for (const layer of project.layers) {
         if (!layer.visible) continue;
         const state = computeLayerState(layer, t, project.settings.duration);
         renderLayerToCanvas(ctx, layer, state);
       }
+      ctx.restore();
     };
 
     const finish = (blob: Blob) => {
@@ -141,9 +157,42 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, proje
         codec: 'avc1.4d002a', // H.264 Main Profile, Level 4.2
         width,
         height,
-        bitrate: 14_000_000,
+        bitrate: bitrateMbps * 1_000_000,
         framerate: fps,
       };
+
+      if (transparentWebm && typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+        const stream = offscreen.captureStream(fps);
+        const recorder = new MediaRecorder(stream, {
+          mimeType: 'video/webm;codecs=vp9',
+          videoBitsPerSecond: bitrateMbps * 1_000_000,
+        });
+        const chunks: BlobPart[] = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        const stopped = new Promise<Blob>((resolve) => {
+          recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+        });
+        recorder.start();
+        for (let frame = 0; frame < totalFrames; frame++) {
+          renderFrame(frame);
+          setProgress(Math.round(((frame + 1) / totalFrames) * 98));
+          await new Promise((resolve) => setTimeout(resolve, 1000 / fps));
+        }
+        recorder.stop();
+        const webmBlob = await stopped;
+        const url = URL.createObjectURL(webmBlob);
+        videoUrlRef.current = url;
+        setVideoUrl(url);
+        setProgress(100);
+        setIsExporting(false);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = getFileName(project.settings.name).replace(/\.mp4$/, '.webm');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
 
       // WebCodecs is the reliable path because mp4-muxer receives real H.264 chunks.
       if (typeof window !== 'undefined' && 'VideoEncoder' in window && 'VideoFrame' in window) {
@@ -231,7 +280,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, proje
       setExportError(err instanceof Error ? err.message : 'No se ha podido renderizar el vídeo MP4.');
       setIsExporting(false);
     }
-  }, [clearVideoUrl, downloadVideo, project]);
+  }, [clearVideoUrl, downloadVideo, project, transparentWebm, bitrateMbps]);
 
   useEffect(() => {
     if (isOpen && renderRequestId > 0 && completedRequestRef.current !== renderRequestId) {
@@ -288,9 +337,33 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, proje
 
           {activeTab === 'video' ? (
             <div>
-              <p style={{ fontSize: 13, color: 'var(--am-text-dim)', marginBottom: 16 }}>
-                Exporta la animación determinista completa a <strong>MP4 (H.264) a 1080×1920 (9:16) a {project.settings.fps} FPS</strong> con todos los efectos (Glow, Light Sweep, RGB Split, Glitch) listo para Stories, Reels y QuickTime.
+              <p style={{ fontSize: 13, color: 'var(--am-text-dim)', marginBottom: 12 }}>
+                Exporta la animación determinista completa a <strong>{transparentWebm ? 'WebM (Alfa Transparente)' : 'MP4 (H.264)'} a {project.settings.width}×{project.settings.height} a {project.settings.fps} FPS</strong> con todos los efectos listos para Stories, Reels y editores.
               </p>
+
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 14, padding: '8px 12px', background: '#111218', borderRadius: 8, border: '1px solid var(--am-border)', fontSize: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ color: 'var(--am-text-dim)' }}>Calidad:</span>
+                  <select
+                    className="am-select"
+                    style={{ width: 130, height: 26, fontSize: 11 }}
+                    value={bitrateMbps}
+                    onChange={(e) => setBitrateMbps(Number(e.target.value))}
+                  >
+                    <option value={14}>Alta (14 Mbps)</option>
+                    <option value={8}>Media (8 Mbps)</option>
+                    <option value={4}>Ligera (4 Mbps)</option>
+                  </select>
+                </div>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', color: 'var(--am-text)' }}>
+                  <input
+                    type="checkbox"
+                    checked={transparentWebm}
+                    onChange={(e) => setTransparentWebm(e.target.checked)}
+                  />
+                  WebM Transparente (Alpha)
+                </label>
+              </div>
 
               {isExporting ? (
                 <div style={{ textAlign: 'center', padding: '30px 20px', background: '#111218', borderRadius: 8, border: '1px solid var(--am-border)' }}>
