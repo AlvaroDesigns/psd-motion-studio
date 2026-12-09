@@ -369,7 +369,11 @@ export function computeLayerState(
   }
 
   // Compute CONTINUOUS / LOOP ANIMATION
-  if (loopAnim.type !== "none" && time >= loopAnim.start) {
+  if (
+    loopAnim.type !== "none" &&
+    time >= loopAnim.start &&
+    (loopAnim.duration <= 0 || time <= loopAnim.start + loopAnim.duration)
+  ) {
     const loopTime = time - loopAnim.start;
     const intensity = loopAnim.intensity || 1.0;
     const speed = loopAnim.speed || 1.0;

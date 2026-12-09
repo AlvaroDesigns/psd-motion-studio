@@ -40,7 +40,7 @@ export const Timeline: React.FC<TimelineProps> = ({
   );
   const [draggingClip, setDraggingClip] = useState<{
     layerId: string;
-    clipType: "in" | "out";
+    clipType: "in" | "loop" | "out";
     startX: number;
     initialStart: number;
     initialDuration: number;
@@ -144,6 +144,33 @@ export const Timeline: React.FC<TimelineProps> = ({
               ...layer,
               inAnimation: {
                 ...layer.inAnimation,
+                start: Number(newStart.toFixed(2)),
+              },
+            });
+          }
+        } else if (draggingClip.clipType === "loop") {
+          if (draggingClip.isResizing) {
+            const newDuration = Math.max(
+              0.2,
+              Math.min(duration - layer.loopAnimation.start, draggingClip.initialDuration + deltaTime),
+            );
+            onUpdateLayer({
+              ...layer,
+              loopAnimation: {
+                ...layer.loopAnimation,
+                duration: Number(newDuration.toFixed(2)),
+              },
+            });
+          } else {
+            const maxStart = Math.max(0, duration - layer.loopAnimation.duration);
+            const newStart = Math.max(
+              0,
+              Math.min(maxStart, draggingClip.initialStart + deltaTime),
+            );
+            onUpdateLayer({
+              ...layer,
+              loopAnimation: {
+                ...layer.loopAnimation,
                 start: Number(newStart.toFixed(2)),
               },
             });
@@ -689,8 +716,12 @@ export const Timeline: React.FC<TimelineProps> = ({
                 16,
                 layer.outAnimation.duration * pxPerSec,
               );
-              const loopLeft = inEnd * pxPerSec;
-              const loopWidth = Math.max(0, outLeft - loopLeft);
+              const loopStart = layer.loopAnimation.start;
+              const loopLeft = loopStart * pxPerSec;
+              const loopWidth = Math.max(
+                16,
+                layer.loopAnimation.duration * pxPerSec,
+              );
 
               return (
                 <div
@@ -730,12 +761,46 @@ export const Timeline: React.FC<TimelineProps> = ({
                       )}
 
                       {/* LOOP BAR */}
-                      {layer.loopAnimation.type !== "none" && loopWidth > 5 && (
+                      {layer.loopAnimation.type !== "none" && (
                         <div
                           className="am-track-clip am-clip-loop"
-                          style={{ left: loopLeft, width: loopWidth }}
+                          style={{ left: loopLeft, width: loopWidth, cursor: "grab" }}
+                          onMouseDown={(e) => {
+                            e.stopPropagation();
+                            onSelectLayer(layer.id);
+                            setDraggingClip({
+                              layerId: layer.id,
+                              clipType: "loop",
+                              startX: e.clientX,
+                              initialStart: loopStart,
+                              initialDuration: layer.loopAnimation.duration,
+                              isResizing: false,
+                            });
+                          }}
                         >
                           <span>⚡ {layer.loopAnimation.type}</span>
+                          <div
+                            style={{
+                              position: "absolute",
+                              right: 0,
+                              top: 0,
+                              bottom: 0,
+                              width: 8,
+                              cursor: "ew-resize",
+                            }}
+                            onMouseDown={(e) => {
+                              e.stopPropagation();
+                              onSelectLayer(layer.id);
+                              setDraggingClip({
+                                layerId: layer.id,
+                                clipType: "loop",
+                                startX: e.clientX,
+                                initialStart: loopStart,
+                                initialDuration: layer.loopAnimation.duration,
+                                isResizing: true,
+                              });
+                            }}
+                          />
                         </div>
                       )}
 
