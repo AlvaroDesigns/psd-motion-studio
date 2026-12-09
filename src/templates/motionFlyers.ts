@@ -20,7 +20,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.3, easing: 'easeOutExpo' },
             loopAnimation: { type: 'gentleDrift', start: 1.3, duration: duration - 2.2, intensity: 0.45, speed: 0.6 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
             effects: [],
           };
         }
@@ -46,7 +46,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             speed: 0.75,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
@@ -225,7 +225,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.4, easing: 'easeOutExpo' },
             loopAnimation: { type: 'slowZoom', start: 1.4, duration: duration - 2.4, intensity: 0.4, speed: 0.5 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.9, duration: 0.9, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.9, duration: 0.9, easing: 'easeInOutSine' },
             effects: [],
           };
         }
@@ -250,7 +250,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             speed: 0.65,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
@@ -290,7 +290,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.2, easing: 'easeOutExpo' },
             loopAnimation: { type: 'slowZoom', start: 1.2, duration: duration - 2.0, intensity: 0.5, speed: 0.7 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
             effects: [],
           };
         }
@@ -355,7 +355,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.3, easing: 'easeOutExpo' },
             loopAnimation: { type: 'slowZoom', start: 1.3, duration: duration - 2.2, intensity: 0.35, speed: 0.5 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
             effects: [],
           };
         }
@@ -380,7 +380,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             speed: 0.55,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
@@ -420,7 +420,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.4, easing: 'easeOutExpo' },
             loopAnimation: { type: 'slowZoom', start: 1.4, duration: duration - 2.4, intensity: 0.4, speed: 0.5 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
             effects: [],
           };
         }
@@ -445,7 +445,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             speed: 0.65,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
@@ -485,7 +485,7 @@ export const MOTION_FLYER_TEMPLATES: MotionTemplate[] = [
             ...layer,
             inAnimation: { type: 'fadeIn', start: 0, duration: 1.3, easing: 'easeOutExpo' },
             loopAnimation: { type: 'gentleDrift', start: 1.3, duration: duration - 2.2, intensity: 0.45, speed: 0.65 },
-            outAnimation: { type: 'smoothFadeOut', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
+            outAnimation: { type: 'none', start: duration - 0.8, duration: 0.8, easing: 'easeInOutSine' },
             effects: [],
           };
         }

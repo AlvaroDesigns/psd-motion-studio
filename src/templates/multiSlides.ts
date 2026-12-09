@@ -37,7 +37,7 @@ export const MULTI_SLIDE_TEMPLATES: MotionTemplate[] = [
               speed: 0.6,
             },
             outAnimation: {
-              type: 'smoothFadeOut',
+              type: 'none',
               start: duration - 0.8,
               duration: 0.8,
               easing: 'easeInOutSine',
@@ -111,7 +111,7 @@ export const MULTI_SLIDE_TEMPLATES: MotionTemplate[] = [
             speed: 0.7,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',

@@ -31,56 +31,56 @@ function getDefaultAnimationsForRole(role: LayerRole, index: number) {
       return {
         inAnimation: { type: 'fadeIn' as const, start: 0.0, duration: 1.3, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'slowZoom' as const, start: 0.0, duration: 7.0, intensity: 0.4, speed: 0.6 },
-        outAnimation: { type: 'fadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'hero':
       return {
         inAnimation: { type: 'smoothSlideUp' as const, start: 0.35, duration: 1.25, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'softFloat' as const, start: 1.6, duration: 5.4, intensity: 0.7, speed: 0.75 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'title':
       return {
         inAnimation: { type: 'smoothSlideUp' as const, start: 0.75, duration: 1.2, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'slowZoom' as const, start: 1.95, duration: 5.0, intensity: 0.4, speed: 0.6 },
-        outAnimation: { type: 'fadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'date':
       return {
         inAnimation: { type: 'smoothSlideUp' as const, start: 1.1, duration: 1.1, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'none' as const, start: 0, duration: 7, intensity: 1, speed: 1 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'lineup':
       return {
         inAnimation: { type: 'smoothSlideUp' as const, start: 1.4 + (index % 4) * 0.25, duration: 1.1, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'none' as const, start: 0, duration: 7, intensity: 1, speed: 1 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'cta':
       return {
         inAnimation: { type: 'softScale' as const, start: 1.85, duration: 1.1, easing: 'easeOutBack' as const },
         loopAnimation: { type: 'breathing' as const, start: 2.95, duration: 4.0, intensity: 0.6, speed: 0.8 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'logo':
       return {
         inAnimation: { type: 'smoothSlideDown' as const, start: 0.3, duration: 1.2, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'none' as const, start: 0, duration: 7, intensity: 1, speed: 1 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     case 'fx':
       return {
         inAnimation: { type: 'fadeIn' as const, start: 0.5, duration: 1.2, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'none' as const, start: 0, duration: 7, intensity: 1, speed: 1 },
-        outAnimation: { type: 'fadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     default: {
@@ -88,7 +88,7 @@ function getDefaultAnimationsForRole(role: LayerRole, index: number) {
       return {
         inAnimation: { type: 'smoothSlideUp' as const, start: staggeredStart, duration: 1.15, easing: 'easeOutExpo' as const },
         loopAnimation: { type: 'none' as const, start: 0, duration: 7, intensity: 1, speed: 1 },
-        outAnimation: { type: 'smoothFadeOut' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
+        outAnimation: { type: 'none' as const, start: 6.2, duration: 0.8, easing: 'easeInOutSine' as const },
         effects: [],
       };
     }

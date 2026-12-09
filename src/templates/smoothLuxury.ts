@@ -30,7 +30,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.7,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 1.0,
             duration: 1.0,
             easing: 'easeInOutSine',
@@ -107,7 +107,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.6,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.9,
             duration: 0.9,
             easing: 'easeInOutSine',
@@ -183,7 +183,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.5,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 1.1,
             duration: 1.1,
             easing: 'easeInOutSine',
@@ -221,7 +221,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.7,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
@@ -259,7 +259,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.8,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.9,
             duration: 0.9,
             easing: 'easeInOutSine',
@@ -297,7 +297,7 @@ export const SMOOTH_LUXURY_TEMPLATES: MotionTemplate[] = [
             speed: 0.5,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.7,
             duration: 0.7,
             easing: 'easeInOutSine',

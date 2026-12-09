@@ -331,7 +331,7 @@ export function createElectronicFestivalProject(): SceneProject {
         speed: 1.0,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.4,
         duration: 0.6,
         easing: 'easeInQuad',
@@ -374,7 +374,7 @@ export function createElectronicFestivalProject(): SceneProject {
         speed: 1.0,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.2,
         duration: 0.8,
         easing: 'easeInQuad',
@@ -460,7 +460,7 @@ export function createElectronicFestivalProject(): SceneProject {
         speed: 1,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.4,
         duration: 0.6,
         easing: 'linear',
@@ -581,7 +581,7 @@ export function createElectronicFestivalProject(): SceneProject {
         speed: 1,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.2,
         duration: 0.8,
         easing: 'easeInQuad',
@@ -663,32 +663,32 @@ export function getAIProposals(): AIProposal[] {
         background: {
           inAnimation: { type: 'fadeIn', start: 0.0, duration: 1.0, easing: 'linear' },
           loopAnimation: { type: 'slowZoom', start: 0.0, duration: 7.0, intensity: 0.4, speed: 0.8 },
-          outAnimation: { type: 'fadeOut', start: 6.2, duration: 0.8, easing: 'linear' },
+          outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'linear' },
         },
         hero: {
           inAnimation: { type: 'scaleFade', start: 0.3, duration: 1.4, easing: 'easeOutCubic' },
           loopAnimation: { type: 'floatParallax', start: 1.7, duration: 5.3, intensity: 0.8, speed: 0.9 },
-          outAnimation: { type: 'fadeOut', start: 6.0, duration: 1.0, easing: 'easeInQuad' },
+          outAnimation: { type: 'none', start: 6.0, duration: 1.0, easing: 'easeInQuad' },
         },
         date: {
           inAnimation: { type: 'slideDownFade', start: 0.8, duration: 0.9, easing: 'easeOutCubic' },
           loopAnimation: { type: 'none', start: 0, duration: 7, intensity: 1, speed: 1 },
-          outAnimation: { type: 'fadeOut', start: 6.1, duration: 0.9, easing: 'linear' },
+          outAnimation: { type: 'none', start: 6.1, duration: 0.9, easing: 'linear' },
         },
         title: {
           inAnimation: { type: 'fadeIn', start: 1.2, duration: 1.2, easing: 'easeOutCubic' },
           loopAnimation: { type: 'slowZoom', start: 2.4, duration: 4.6, intensity: 0.5, speed: 0.7 },
-          outAnimation: { type: 'fadeOut', start: 6.2, duration: 0.8, easing: 'easeInQuad' },
+          outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInQuad' },
         },
         lineup: {
           inAnimation: { type: 'slideUpFade', start: 2.2, duration: 1.0, easing: 'easeOutCubic' },
           loopAnimation: { type: 'none', start: 0, duration: 7, intensity: 1, speed: 1 },
-          outAnimation: { type: 'fadeOut', start: 6.2, duration: 0.8, easing: 'linear' },
+          outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'linear' },
         },
         cta: {
           inAnimation: { type: 'scaleFade', start: 3.5, duration: 0.9, easing: 'easeOutBack' },
           loopAnimation: { type: 'loopPulse', start: 4.4, duration: 2.6, intensity: 0.8, speed: 0.9 },
-          outAnimation: { type: 'fadeOut', start: 6.3, duration: 0.7, easing: 'easeInQuad' },
+          outAnimation: { type: 'none', start: 6.3, duration: 0.7, easing: 'easeInQuad' },
         },
       },
     },
@@ -745,7 +745,7 @@ export function getAIProposals(): AIProposal[] {
         background: {
           inAnimation: { type: 'fadeIn', start: 0.0, duration: 0.4, easing: 'linear' },
           loopAnimation: { type: 'neonFlicker', start: 0.0, duration: 7.0, intensity: 0.8, speed: 1.0 },
-          outAnimation: { type: 'fadeOut', start: 6.4, duration: 0.6, easing: 'easeInQuad' },
+          outAnimation: { type: 'none', start: 6.4, duration: 0.6, easing: 'easeInQuad' },
         },
         hero: {
           inAnimation: { type: 'scaleFade', start: 0.0, duration: 0.9, easing: 'easeOutBack' },
@@ -765,7 +765,7 @@ export function getAIProposals(): AIProposal[] {
         lineup: {
           inAnimation: { type: 'slideUpFade', start: 1.6, duration: 0.7, easing: 'easeOutCubic' },
           loopAnimation: { type: 'none', start: 0, duration: 7, intensity: 1, speed: 1 },
-          outAnimation: { type: 'fadeOut', start: 6.2, duration: 0.8, easing: 'easeInQuad' },
+          outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInQuad' },
         },
         cta: {
           inAnimation: { type: 'pop', start: 2.8, duration: 0.6, easing: 'easeOutBack' },
@@ -1043,7 +1043,7 @@ export function createMoventBrandProject(): SceneProject {
         speed: 1.0,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.4,
         duration: 0.6,
         easing: 'easeInQuad',
@@ -1077,7 +1077,7 @@ export function createMoventBrandProject(): SceneProject {
         speed: 1.0,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.2,
         duration: 0.8,
         easing: 'easeInQuad',
@@ -1155,7 +1155,7 @@ export function createMoventBrandProject(): SceneProject {
         speed: 1,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.4,
         duration: 0.6,
         easing: 'linear',
@@ -1276,7 +1276,7 @@ export function createMoventBrandProject(): SceneProject {
         speed: 1,
       },
       outAnimation: {
-        type: 'fadeOut',
+        type: 'none',
         start: 6.2,
         duration: 0.8,
         easing: 'easeInQuad',
@@ -1524,7 +1524,7 @@ export function createAfroLiveProject(): SceneProject {
         canvas: bgCanvas,
         inAnimation: { type: 'fadeIn', start: 0, duration: 1.0, easing: 'easeOutExpo' },
         loopAnimation: { type: 'gentleDrift', start: 1.0, duration: 5.2, intensity: 0.5, speed: 0.6 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [],
       },
       {
@@ -1542,7 +1542,7 @@ export function createAfroLiveProject(): SceneProject {
         canvas: sunCrestCanvas,
         inAnimation: { type: 'softScale', start: 0.2, duration: 0.9, easing: 'easeOutExpo' },
         loopAnimation: { type: 'loopPulse', start: 1.1, duration: 5.1, intensity: 1.3, speed: 1.0 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [
           { id: 'eff_gold_' + Date.now(), type: 'glowNeon', enabled: true, start: 0.2, duration: 6.5, intensity: 1.6, color: '#ffaa00' },
           { id: 'eff_sweep_' + Date.now(), type: 'lightSweep', enabled: true, start: 1.8, duration: 1.4, intensity: 1.2 },
@@ -1563,7 +1563,7 @@ export function createAfroLiveProject(): SceneProject {
         canvas: titleCanvas,
         inAnimation: { type: 'smoothSlideUp', start: 0.4, duration: 0.8, easing: 'easeOutExpo' },
         loopAnimation: { type: 'softFloat', start: 1.2, duration: 5.0, intensity: 0.8, speed: 0.9 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [
           { id: 'eff_tsweep_' + Date.now(), type: 'lightSweep', enabled: true, start: 2.2, duration: 1.2, intensity: 1.1 },
         ],
@@ -1583,7 +1583,7 @@ export function createAfroLiveProject(): SceneProject {
         canvas: lineupCanvas,
         inAnimation: { type: 'pop', start: 0.6, duration: 0.7, easing: 'easeOutBack' },
         loopAnimation: { type: 'pendulumSwing', start: 1.3, duration: 4.9, intensity: 0.7, speed: 0.8 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [],
       },
       {
@@ -1601,7 +1601,7 @@ export function createAfroLiveProject(): SceneProject {
         canvas: dateCanvas,
         inAnimation: { type: 'smoothSlideUp', start: 0.8, duration: 0.7, easing: 'easeOutExpo' },
         loopAnimation: { type: 'breathing', start: 1.5, duration: 4.7, intensity: 0.6, speed: 0.9 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [],
       },
       {
@@ -1705,7 +1705,7 @@ export function createFiestaLatinaProject(): SceneProject {
         canvas: bgCanvas,
         inAnimation: { type: 'fadeIn', start: 0, duration: 0.8, easing: 'easeOutExpo' },
         loopAnimation: { type: 'slowZoom', start: 0.8, duration: 5.4, intensity: 0.5, speed: 0.7 },
-        outAnimation: { type: 'smoothFadeOut', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
+        outAnimation: { type: 'none', start: 6.2, duration: 0.8, easing: 'easeInOutSine' },
         effects: [],
       },
       {

@@ -312,7 +312,7 @@ export const FESTIVAL_RAVE_TEMPLATES: MotionTemplate[] = [
             speed: 0.95,
           },
           outAnimation: {
-            type: 'smoothFadeOut',
+            type: 'none',
             start: duration - 0.8,
             duration: 0.8,
             easing: 'easeInOutSine',
